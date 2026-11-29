@@ -153,7 +153,7 @@ if (el) {
     } catch (err) {
       console.error(err);
       const l = el.querySelector('.viewer-loading');
-      if (l) l.textContent = 'The 3D model could not load here. Try the renders below.';
+      if (l) { l.textContent = 'The 3D model could not load here. Try the renders below.'; l.classList.add('is-error'); }
     }
   };
   new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); start(); } }, { rootMargin: '400px' }).observe(el);

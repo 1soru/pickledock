@@ -1,20 +1,31 @@
-// Mobile menu
+// Mobile menu: full height panel, links arrive one after another (timing is in style.css)
+const nav = document.querySelector('.nav');
 const toggle = document.querySelector('.nav-toggle');
 const links = document.querySelector('.nav-links');
-toggle.addEventListener('click', () => {
-  const open = links.classList.toggle('open');
+function setMenu(open) {
+  nav.classList.toggle('open', open);
+  document.documentElement.classList.toggle('menu-open', open);
   toggle.setAttribute('aria-expanded', String(open));
-});
-links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-  links.classList.remove('open');
-  toggle.setAttribute('aria-expanded', 'false');
-}));
+  toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+}
+toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+window.matchMedia('(min-width: 981px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
 
-// Nav border on scroll
-const nav = document.querySelector('.nav');
-const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
-window.addEventListener('scroll', onScroll, { passive: true });
-onScroll();
+// Show which section you are in on the nav
+if ('IntersectionObserver' in window) {
+  const navLinks = [...links.querySelectorAll('a[href^="#"]:not(.pill)')];
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      navLinks.forEach(a => {
+        if (a.getAttribute('href') === '#' + e.target.id) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+    });
+  }, { rootMargin: '-45% 0px -55% 0px' });
+  document.querySelectorAll('main section[id], .hero').forEach(s => spy.observe(s));
+}
 
 // Fit guide
 const sizes = [...document.querySelectorAll('#sizes li')];
@@ -60,16 +71,29 @@ updateFit();
 // Lightbox
 const lb = document.getElementById('lightbox');
 const lbImg = lb.querySelector('img');
+const lbClose = lb.querySelector('.lb-close');
+let lbOpener = null;
 document.querySelectorAll('.g-item').forEach(b => b.addEventListener('click', () => {
+  lbOpener = b;
   lbImg.src = b.dataset.full;
   lbImg.alt = b.querySelector('img').alt;
   lb.hidden = false;
+  lbClose.focus();
 }));
-const closeLb = () => { lb.hidden = true; lbImg.src = ''; };
+const closeLb = () => {
+  lb.hidden = true;
+  lbImg.removeAttribute('src');
+  if (lbOpener) lbOpener.focus();
+};
 lb.addEventListener('click', e => { if (e.target !== lbImg) closeLb(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
+lb.addEventListener('keydown', e => { if (e.key === 'Tab') { e.preventDefault(); lbClose.focus(); } });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (!lb.hidden) closeLb();
+  else if (nav.classList.contains('open')) { setMenu(false); toggle.focus(); }
+});
 
-// Gentle reveal on scroll
+// Sections rise and fade in once as they enter the screen
 if ('IntersectionObserver' in window) {
   const els = document.querySelectorAll('.section > *, .hero > *');
   els.forEach(el => el.classList.add('reveal'));

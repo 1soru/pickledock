@@ -7,8 +7,12 @@
   <meta name="description" content="PickleDock is a 3D-printed dock that clamps onto a sports wheelchair and holds a spare pickleball within reach. Free print files for the cup and four clamp sizes.">
   <meta name="theme-color" content="#1f5a2e">
   <meta property="og:title" content="PickleDock">
+  <link rel="canonical" href="https://trypickledock.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://trypickledock.com/">
   <meta property="og:description" content="A 3D-printed ball holder that clamps onto a sports wheelchair.">
-  <meta property="og:image" content="https://1soru.github.io/pickledock/assets/img/og.jpg">
+  <meta property="og:image" content="https://trypickledock.com/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,38 +22,50 @@
 </head>
 <body>
 
-<header class="nav" id="top">
-  <div class="wrap nav-inner">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Icons: Phosphor (phosphoricons.com), MIT license -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-download" viewBox="0 0 256 256"><path d="M228,144v64a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V144a12,12,0,0,1,24,0v52H204V144a12,12,0,0,1,24,0Zm-108.49,8.49a12,12,0,0,0,17,0l40-40a12,12,0,0,0-17-17L140,115V32a12,12,0,0,0-24,0v83L96.49,95.51a12,12,0,0,0-17,17Z"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 256 256"><path d="M208.49,120.49a12,12,0,0,1-17,0L140,69V216a12,12,0,0,1-24,0V69L64.49,120.49a12,12,0,0,1-17-17l72-72a12,12,0,0,1,17,0l72,72A12,12,0,0,1,208.49,120.49Z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 256 256"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 256 256"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 256 256"><path d="M234.33,69.52a24,24,0,0,0-14.49-16.4C185.56,39.88,131,40,128,40s-57.56-.12-91.84,13.12a24,24,0,0,0-14.49,16.4C19.08,79.5,16,97.74,16,128s3.08,48.5,5.67,58.48a24,24,0,0,0,14.49,16.41C69,215.56,120.4,216,127.34,216h1.32c6.94,0,58.37-.44,91.18-13.11a24,24,0,0,0,14.49-16.41c2.59-10,5.67-28.22,5.67-58.48S236.92,79.5,234.33,69.52Zm-73.74,65-40,28A8,8,0,0,1,108,156V100a8,8,0,0,1,12.59-6.55l40,28a8,8,0,0,1,0,13.1Z"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="nav-bar">
     <a href="#top" class="brand" aria-label="PickleDock home">
       <img src="assets/img/icon-96.png" alt="" width="32" height="32">
       <span>PickleDock</span>
     </a>
-    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
       <span></span><span></span>
     </button>
-    <nav class="nav-links">
+    <nav class="nav-links" id="nav-links" aria-label="Main">
       <a href="#how">How it works</a>
       <a href="#model">3D model</a>
       <a href="#testing">Testing</a>
       <a href="#video">Video</a>
       <a href="#contact">Contact</a>
-      <a href="#files" class="pill">Get the files</a>
+      <a href="#files" class="pill">Get the free files</a>
     </nav>
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 
   <!-- HERO -->
   <section class="hero wrap">
     <div class="hero-text">
       <p class="eyebrow">Adaptive gear for wheelchair pickleball</p>
-      <h1>A spare ball, clipped to your chair.</h1>
+      <h1>A spare ball,<br> clipped to your chair.</h1>
       <p class="lead">PickleDock clamps onto the frame of a sports wheelchair and holds an extra pickleball right where your hand already is. Pull it out, serve, and keep playing.</p>
       <div class="hero-actions">
         <a href="#files" class="btn primary">Get the free files</a>
-        <a href="#how" class="btn ghost">See how it works</a>
       </div>
+      <p class="proof"><svg class="icon"><use href="#i-check"/></svg><span>Tested on court with wheelchair athletes through the Challenged Athletes Foundation.</span></p>
       <ul class="quick-facts">
         <li><strong>4</strong><span>clamp sizes</span></li>
         <li><strong>2</strong><span>printed parts</span></li>
@@ -209,17 +225,17 @@
   <section class="section wrap" id="video">
     <div class="video-head">
       <div>
-        <p class="eyebrow">Video</p>
-        <h2>Watch the first update.</h2>
+        <p class="eyebrow">Update 2 · November 2026</p>
+        <h2>Watch the latest update.</h2>
         <p class="muted">I'll post update videos as PickleDock improves.</p>
       </div>
       <a class="btn ghost yt" href="https://www.youtube.com/@GetPickleDock" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>
+        <svg class="icon" aria-hidden="true"><use href="#i-youtube"/></svg>
         @GetPickleDock
       </a>
     </div>
     <div class="video card">
-      <iframe src="https://www.youtube-nocookie.com/embed/ipwIDrezIiY?rel=0" title="PickleDock video 1" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <iframe src="https://www.youtube-nocookie.com/embed/QjyH5zoaaoM?rel=0" title="PickleDock Update 2 (November 2026)" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </div>
   </section>
 
@@ -275,6 +291,51 @@
     </div>
   </section>
 
+  <!-- FAQ -->
+  <section class="section wrap" id="faq">
+    <div class="faq">
+      <div class="faq-head">
+        <p class="eyebrow">Questions</p>
+        <h2>Good to know before you print.</h2>
+        <p class="muted">Something else on your mind? <a href="#contact">Ask me</a>.</p>
+      </div>
+      <div class="faq-list">
+        <details class="card faq-item">
+          <summary>Are the files really free?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Yes. The print files for the cup and all four clamps are free to download.</p>
+        </details>
+        <details class="card faq-item">
+          <summary>Which clamp fits my chair?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Measure the tube where you want the dock, then use the <a href="#fit">fit guide</a>. The four clamps cover round tubes from 7/8 in to 1-1/4 in (22.2 to 31.8 mm).</p>
+        </details>
+        <details class="card faq-item">
+          <summary>What if my tube is a different size?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Right now the clamps cover round tubes from about 22 to 32 mm. If yours is outside that range, <a href="mailto:soroush@trypickledock.com?subject=PickleDock%20clamp%20size">email me</a> the measurement.</p>
+        </details>
+        <details class="card faq-item">
+          <summary>Do I need supports or special settings?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>No supports. Print in PETG (PLA works) with 0.2 mm layers, 4 wall loops, and 30% gyroid infill, in the orientation the files are saved in.</p>
+        </details>
+        <details class="card faq-item">
+          <summary>Which balls fit?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>The pocket is 74.4 mm across and fits standard outdoor pickleballs.</p>
+        </details>
+        <details class="card faq-item">
+          <summary>Does it stay on during play?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>At the October 2026 session with wheelchair athletes, the clamps fit the players' chairs, and the dock stayed on and held the ball through real play.</p>
+        </details>
+        <details class="card faq-item">
+          <summary>What if I don't have a 3D printer?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>I plan to sell ready-made docks later. <a href="mailto:soroush@trypickledock.com?subject=PickleDock">Email me</a> if you want one when they're available.</p>
+        </details>
+        <details class="card faq-item">
+          <summary>Can I make it permanent?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Yes. The cup already wedges tight on the clamp's rail, and a drop of glue makes it permanent.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <!-- FILES -->
   <section class="section wrap" id="files">
     <div class="files card">
@@ -282,13 +343,13 @@
         <p class="eyebrow">Print your own, free</p>
         <h2>Get the files.</h2>
         <p class="muted">You need one cup and the clamp that fits your chair. Not sure which clamp? Use the <a href="#fit">fit guide</a>.</p>
-        <a class="btn primary" href="downloads/PickleDock_v6_all_parts.zip" download>Download everything (.zip)</a>
+        <a class="btn primary" href="downloads/PickleDock_v6_all_parts.zip" download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download everything (.zip)</a>
         <ul class="dl-list">
-          <li><a href="downloads/PickleDock_v6_cup.stl" download><span>Cup</span><small>STL · 5.7 MB</small></a></li>
-          <li><a href="downloads/PickleDock_v6_clamp_7-8in_22.2mm.stl" download><span>Clamp, 7/8 in</span><small>22.2 mm tube</small></a></li>
-          <li><a href="downloads/PickleDock_v6_clamp_1in_25.4mm.stl" download><span>Clamp, 1 in</span><small>25.4 mm tube</small></a></li>
-          <li><a href="downloads/PickleDock_v6_clamp_1-1-8in_28.6mm.stl" download><span>Clamp, 1-1/8 in</span><small>28.6 mm tube</small></a></li>
-          <li><a href="downloads/PickleDock_v6_clamp_1-1-4in_31.8mm.stl" download><span>Clamp, 1-1/4 in</span><small>31.8 mm tube</small></a></li>
+          <li><a href="downloads/PickleDock_v6_cup.stl" download><span>Cup</span><small>STL · 5.7 MB</small><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a></li>
+          <li><a href="downloads/PickleDock_v6_clamp_7-8in_22.2mm.stl" download><span>Clamp, 7/8 in</span><small>22.2 mm tube</small><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a></li>
+          <li><a href="downloads/PickleDock_v6_clamp_1in_25.4mm.stl" download><span>Clamp, 1 in</span><small>25.4 mm tube</small><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a></li>
+          <li><a href="downloads/PickleDock_v6_clamp_1-1-8in_28.6mm.stl" download><span>Clamp, 1-1/8 in</span><small>28.6 mm tube</small><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a></li>
+          <li><a href="downloads/PickleDock_v6_clamp_1-1-4in_31.8mm.stl" download><span>Clamp, 1-1/4 in</span><small>31.8 mm tube</small><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a></li>
         </ul>
       </div>
       <div class="files-side">
@@ -340,16 +401,88 @@
     <nav class="footer-links">
       <a href="https://www.youtube.com/@GetPickleDock" target="_blank" rel="noopener">YouTube</a>
       <a href="#contact">Contact</a>
-      <a href="#top">Back to top ↑</a>
+      <a href="#top">Back to top<svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
     </nav>
   </div>
 </footer>
 
-<div class="lightbox" id="lightbox" hidden>
-  <button class="lb-close" aria-label="Close">×</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged photo" hidden>
+  <button class="lb-close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
   <img alt="">
 </div>
 
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Are the files really free?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. The print files for the cup and all four clamps are free to download."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which clamp fits my chair?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Measure the tube where you want the dock, then use the fit guide. The four clamps cover round tubes from 7/8 in to 1-1/4 in (22.2 to 31.8 mm)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What if my tube is a different size?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Right now the clamps cover round tubes from about 22 to 32 mm. If yours is outside that range, email me the measurement."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I need supports or special settings?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No supports. Print in PETG (PLA works) with 0.2 mm layers, 4 wall loops, and 30% gyroid infill, in the orientation the files are saved in."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which balls fit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The pocket is 74.4 mm across and fits standard outdoor pickleballs."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it stay on during play?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "At the October 2026 session with wheelchair athletes, the clamps fit the players' chairs, and the dock stayed on and held the ball through real play."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What if I don't have a 3D printer?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "I plan to sell ready-made docks later. Email me if you want one when they're available."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I make it permanent?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. The cup already wedges tight on the clamp's rail, and a drop of glue makes it permanent."
+   }
+  }
+ ]
+}
+</script>
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
