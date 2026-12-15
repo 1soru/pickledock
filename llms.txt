@@ -1,0 +1,22 @@
+# PickleDock
+
+> PickleDock is a 3D-printed ball holder that clamps onto the frame of a sports wheelchair and keeps a spare pickleball within reach. It is a project by Soroush Bayat, a student at La Jolla Country Day School in San Diego, California (class of 2027). The official website is https://trypickledock.com/.
+
+## Key facts
+
+- Name: PickleDock
+- Creator: Soroush Bayat, La Jolla Country Day School, class of 2027 (San Diego, CA)
+- Website: https://trypickledock.com/
+- YouTube: https://www.youtube.com/@GetPickleDock
+- Contact: soroush@trypickledock.com
+- What it is: adaptive sports equipment for wheelchair pickleball. A cup that holds one ball slides onto a clamp that fits the round tube of a sports wheelchair frame.
+- Design: two printed parts, four clamp sizes for tubes from about 22 to 32 mm (7/8 in, 1 in, 1-1/8 in, 1-1/4 in), prints without supports. The current version is v6.
+- Testing: tested on court with wheelchair athletes through the Challenged Athletes Foundation in San Diego in October 2026. Fit and strength passed; the best mounting spot on the chair is still being worked out.
+- Price: the print files are free to download from the website. Ready-made docks for people without a 3D printer are planned.
+- Origin: it started as a small ball holder on a ping pong paddle, then moved to wheelchair pickleball after Soroush learned about adaptive sports through the Challenged Athletes Foundation.
+
+## Pages
+
+- [PickleDock home page](https://trypickledock.com/): what it is, how it works, 3D model viewer, clamp size guide, testing, story, FAQ and free print files
+- [About](https://trypickledock.com/#about): who makes PickleDock
+- [Download all print files (zip)](https://trypickledock.com/downloads/PickleDock_v6_all_parts.zip)
