@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PickleDock | Wheelchair pickleball ball holder by Soroush Bayat</title>
-  <meta name="description" content="PickleDock is a 3D-printed ball holder that clamps onto a sports wheelchair, made by Soroush Bayat, a La Jolla Country Day School student (class of 2027). Free print files.">
+  <meta name="description" content="PickleDock is a 3D-printed ball holder that clamps onto a sports wheelchair, made by Soroush Bayat, a La Jolla Country Day School student (class of 2027). Buy a ready-made dock for $20 with US shipping included, or download the free print files.">
   <meta name="author" content="Soroush Bayat">
   <meta name="msvalidate.01" content="CF39759EB578777D40CCE74AEF4971F4">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -73,12 +73,25 @@
         "@type": "Product",
         "@id": "https://trypickledock.com/#product",
         "name": "PickleDock",
-        "description": "A 3D-printed ball holder that clamps onto the frame of a sports wheelchair and holds a spare pickleball within reach. Two printed parts, four clamp sizes (7/8 in to 1-1/4 in tubes), no supports needed. Print files are free to download.",
+        "description": "A 3D-printed ball holder that clamps onto the frame of a sports wheelchair and holds a spare pickleball within reach. Two printed parts, four clamp sizes (7/8 in to 1-1/4 in tubes), no supports needed. Ready-made docks are $20 with US shipping included, and the print files are free to download.",
         "image": "https://trypickledock.com/assets/img/og.jpg",
         "url": "https://trypickledock.com/",
         "category": "Adaptive sports equipment",
         "brand": { "@id": "https://trypickledock.com/#org" },
-        "manufacturer": { "@id": "https://trypickledock.com/#soroush" }
+        "manufacturer": { "@id": "https://trypickledock.com/#soroush" },
+        "offers": {
+          "@type": "Offer",
+          "url": "https://trypickledock.com/#buy",
+          "price": "20.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/MadeToOrder",
+          "itemCondition": "https://schema.org/NewCondition",
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "USD" },
+            "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "US" }
+          }
+        }
       }
     ]
   }
@@ -114,7 +127,8 @@
       <a href="#video">Video</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
-      <a href="#files" class="pill">Get the free files</a>
+      <a href="#files">Free files</a>
+      <a href="#buy" class="pill">Buy one · $20</a>
     </nav>
   </div>
 </header>
@@ -128,12 +142,13 @@
       <h1>A spare ball,<br> clipped to your chair.</h1>
       <p class="lead">PickleDock clamps onto the frame of a sports wheelchair and holds an extra pickleball right where your hand already is. Pull it out, serve, and keep playing.</p>
       <div class="hero-actions">
-        <a href="#files" class="btn primary">Get the free files</a>
+        <a href="#buy" class="btn primary">Buy one · $20</a>
+        <a href="#files" class="btn ghost">Get the free files</a>
       </div>
       <p class="proof"><svg class="icon"><use href="#i-check"/></svg><span>Tested on court with wheelchair athletes through the Challenged Athletes Foundation.</span></p>
       <ul class="quick-facts">
         <li><strong>4</strong><span>clamp sizes</span></li>
-        <li><strong>2</strong><span>printed parts</span></li>
+        <li><strong>$20</strong><span>shipped in the US</span></li>
         <li><strong>0</strong><span>supports to print</span></li>
       </ul>
     </div>
@@ -240,6 +255,48 @@
     </div>
   </section>
 
+  <!-- BUY -->
+  <section class="section wrap" id="buy">
+    <div class="buy card">
+      <div class="buy-info">
+        <p class="eyebrow">No 3D printer? I'll make it for you.</p>
+        <h2>Get a ready-made PickleDock.</h2>
+        <p class="price"><strong>$20</strong><span>Shipping in the US included</span></p>
+        <ul class="included">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>One cup and one clamp in the size you pick</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Printed to order by me in PETG, ready to snap on</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Wrong size? Email me and I'll send the right clamp</li>
+        </ul>
+        <figure class="buy-img"><img src="assets/img/step-3.webp" alt="A PickleDock cup holding a pickleball on its clamp" loading="lazy"></figure>
+      </div>
+      <form class="buy-form" id="buy-form" onsubmit="return false">
+        <fieldset>
+          <legend>Clamp size</legend>
+          <p class="muted hint">Measure the tube on your chair, or use the <a href="#fit">fit guide</a>.</p>
+          <div class="seg" role="radiogroup" aria-label="Clamp size">
+            <label><input type="radio" name="buy-size" value="7-8in" data-label="7/8 in (22.2 mm)"><span>7/8 in</span></label>
+            <label><input type="radio" name="buy-size" value="1in" data-label="1 in (25.4 mm)" checked><span>1 in</span></label>
+            <label><input type="radio" name="buy-size" value="1-1-8in" data-label="1-1/8 in (28.6 mm)"><span>1-1/8 in</span></label>
+            <label><input type="radio" name="buy-size" value="1-1-4in" data-label="1-1/4 in (31.8 mm)"><span>1-1/4 in</span></label>
+            <label><input type="radio" name="buy-size" value="unsure" data-label="Not sure yet"><span>Not sure</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Color</legend>
+          <div class="seg" role="radiogroup" aria-label="Color">
+            <label><input type="radio" name="buy-color" value="blue" data-label="Blue" checked><span><i class="dot" style="--c:#2f74c4"></i>Blue</span></label>
+            <label><input type="radio" name="buy-color" value="black" data-label="Black"><span><i class="dot" style="--c:#1d1d1d"></i>Black</span></label>
+            <label><input type="radio" name="buy-color" value="red" data-label="Red"><span><i class="dot" style="--c:#c8312b"></i>Red</span></label>
+            <label><input type="radio" name="buy-color" value="white" data-label="White"><span><i class="dot" style="--c:#f4f4f1"></i>White</span></label>
+          </div>
+        </fieldset>
+        <p class="buy-summary" id="buy-summary" aria-live="polite"></p>
+        <a class="btn primary big" id="buy-btn" href="mailto:soroush@trypickledock.com?subject=PickleDock%20order">Order by email</a>
+        <p class="muted small" id="buy-note">Ordering opens an email to me with your choices filled in. I'll reply with how to pay and when it ships. Want more than one? Just say how many.</p>
+      </form>
+    </div>
+  </section>
+
   <!-- TESTING -->
   <section class="section wrap" id="testing">
     <p class="eyebrow">October 2026 · Challenged Athletes Foundation</p>
@@ -281,7 +338,7 @@
     <ol class="coming">
       <li class="card"><span class="when">Next</span><h3>Find the best spot on the chair</h3><p>Try different mounting points so the ball is easiest to grab mid-game.</p></li>
       <li class="card"><span class="when">Soon</span><h3>More update videos</h3><p>New videos on the YouTube channel as the design improves.</p></li>
-      <li class="card"><span class="when">Later</span><h3>Ready-made docks for sale</h3><p>For players who don't have a 3D printer.</p></li>
+      <li class="card"><span class="when">Now</span><h3>Ready-made docks for sale</h3><p>For players who don't have a 3D printer. <a href="#buy">Order one for $20</a>.</p></li>
       <li class="card"><span class="when">Big idea</span><h3>Balls on the ground</h3><p>PickleDock stores a spare, but it can't pick balls up off the court yet. That's worth solving.</p></li>
     </ol>
   </section>
@@ -375,7 +432,7 @@
     <div class="faq">
       <div class="faq-head">
         <p class="eyebrow">Questions</p>
-        <h2>Good to know before you print.</h2>
+        <h2>Good to know before you buy or print.</h2>
         <p class="muted">Something else on your mind? <a href="#contact">Ask me</a>.</p>
       </div>
       <div class="faq-list">
@@ -405,7 +462,15 @@
         </details>
         <details class="card faq-item">
           <summary>What if I don't have a 3D printer?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-          <p>I plan to sell ready-made docks later. <a href="mailto:soroush@trypickledock.com?subject=PickleDock">Email me</a> if you want one when they're available.</p>
+          <p>You can <a href="#buy">buy a ready-made dock</a> for $20, with shipping in the US included. I print each one to order.</p>
+        </details>
+        <details class="card faq-item">
+          <summary>How does ordering work?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Pick your clamp size and color in the <a href="#buy">order section</a>. I print the dock, pack it, and mail it to you. I'll email you when it ships. If the clamp doesn't fit your chair, email me and I'll send another size.</p>
+        </details>
+        <details class="card faq-item">
+          <summary>Do you ship outside the US?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Not yet. If you're outside the US, <a href="mailto:soroush@trypickledock.com?subject=PickleDock%20international%20order">email me</a> and we can work something out, or download the free files and print one locally.</p>
         </details>
         <details class="card faq-item">
           <summary>Can I make it permanent?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
@@ -459,7 +524,7 @@
       <div>
         <p class="eyebrow">Contact me</p>
         <h2>Questions or ideas? Email me.</h2>
-        <p class="muted">Reach out if you have feedback, want a ready-made dock when they're available, or want to help test the next version.</p>
+        <p class="muted">Reach out if you have feedback, have a question about an order, or want to help test the next version.</p>
       </div>
       <div class="contact-actions">
         <a class="btn primary" href="mailto:soroush@trypickledock.com?subject=PickleDock">Email me</a>
@@ -548,7 +613,23 @@
    "name": "What if I don't have a 3D printer?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "I plan to sell ready-made docks later. Email me if you want one when they're available."
+    "text": "You can buy a ready-made dock for $20, with shipping in the US included. I print each one to order."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does ordering work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pick your clamp size and color in the order section. I print the dock, pack it, and mail it to you. I'll email you when it ships. If the clamp doesn't fit your chair, email me and I'll send another size."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you ship outside the US?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not yet. If you're outside the US, email me and we can work something out, or download the free files and print one locally."
    }
   },
   {

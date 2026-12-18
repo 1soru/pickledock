@@ -56,15 +56,69 @@ function updateFit() {
     best.classList.add('match');
     out.classList.add('good');
     const name = best.querySelector('.size-in').textContent;
-    out.innerHTML = `Your tube is about ${dTxt}. Use the ${name} clamp. <a href="${best.dataset.file}" download>Download it</a>`;
+    out.innerHTML = `Your tube is about ${dTxt}. Use the ${name} clamp. <a href="${best.dataset.file}" download>Download it</a> <a class="buy-link" href="#buy">or buy one</a>`;
+    pickBuySize(best.dataset.mm);
   } else if (v < 20 || v > 34) {
     out.textContent = `Your tube is about ${dTxt}, which is outside the current clamp range (22 to 32 mm).`;
   } else {
     best.classList.add('match');
     const name = best.querySelector('.size-in').textContent;
-    out.innerHTML = `Your tube is about ${dTxt}. That's between sizes. The ${name} clamp is closest, so test the fit before you play. <a href="${best.dataset.file}" download>Download it</a>`;
+    out.innerHTML = `Your tube is about ${dTxt}. That's between sizes. The ${name} clamp is closest, so test the fit before you play. <a href="${best.dataset.file}" download>Download it</a> <a class="buy-link" href="#buy">or buy one</a>`;
+    pickBuySize(best.dataset.mm);
   }
 }
+// Buy a ready-made dock
+// To take card payments, create a Stripe Payment Link (see README) and paste it here.
+// Leave it empty and the order button opens a pre-filled email instead.
+const STRIPE_PAYMENT_LINK = '';
+
+const buyForm = document.getElementById('buy-form');
+const buyBtn = document.getElementById('buy-btn');
+const buySummary = document.getElementById('buy-summary');
+const buyNote = document.getElementById('buy-note');
+const SIZE_BY_MM = { '22.2': '7-8in', '25.4': '1in', '28.6': '1-1-8in', '31.8': '1-1-4in' };
+
+function pickBuySize(mm) {
+  const r = buyForm && buyForm.querySelector(`input[name="buy-size"][value="${SIZE_BY_MM[mm]}"]`);
+  if (r) { r.checked = true; updateBuy(); }
+}
+
+function updateBuy() {
+  if (!buyForm) return;
+  const size = buyForm.querySelector('input[name="buy-size"]:checked');
+  const color = buyForm.querySelector('input[name="buy-color"]:checked');
+  const sizeTxt = size.value === 'unsure' ? 'clamp size to be confirmed' : `${size.dataset.label} clamp`;
+  buySummary.textContent = `${color.dataset.label} PickleDock, ${sizeTxt}. $20, shipped.`;
+
+  if (STRIPE_PAYMENT_LINK) {
+    const url = new URL(STRIPE_PAYMENT_LINK);
+    url.searchParams.set('client_reference_id', `${size.value}_${color.value}`);
+    buyBtn.href = url.toString();
+    buyBtn.textContent = 'Buy now · $20';
+    buyBtn.target = '_blank';
+    buyBtn.rel = 'noopener';
+    buyNote.innerHTML = size.value === 'unsure'
+      ? 'Checkout is secure through Stripe. Since you\'re not sure of your size, I\'ll email you to check it before I print.'
+      : 'Checkout is secure through Stripe. You can change the quantity there. I\'ll email you when it ships.';
+  } else {
+    const body = [
+      'Hi Soroush,', '',
+      'I would like to order a PickleDock.', '',
+      `Clamp size: ${size.dataset.label}`,
+      `Color: ${color.dataset.label}`,
+      'Quantity: 1', '',
+      'Ship to (name and address):', '', '',
+      size.value === 'unsure' ? 'My tube measures (if you know it):\n\n' : '',
+      'Thanks!'
+    ].join('\n');
+    buyBtn.href = 'mailto:soroush@trypickledock.com?subject=' + encodeURIComponent('PickleDock order') + '&body=' + encodeURIComponent(body);
+  }
+}
+if (buyForm) {
+  buyForm.querySelectorAll('input').forEach(el => el.addEventListener('change', updateBuy));
+  updateBuy();
+}
+
 document.querySelectorAll('.fit-form input').forEach(el => el.addEventListener('input', updateFit));
 updateFit();
 
